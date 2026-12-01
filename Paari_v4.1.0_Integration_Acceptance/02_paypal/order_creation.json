@@ -1,0 +1,20 @@
+{
+  "phase": "PayPal sandbox order creation (live)",
+  "timestamp": "2026-11-27T13:10Z",
+  "tenant": "paypal-test",
+  "provider_environment": "test",
+  "api_base": "https://api-m.sandbox.paypal.com",
+  "webhook_id_configured": true,
+  "order": {
+    "id": "15M90612Y6746600V",
+    "status": "created",
+    "amount_minor_units": 100,
+    "currency": "USD",
+    "approval_url_present": true
+  },
+  "provenance": {"provider_name":"paypal","provider_environment":"test","provider_key_id_prefix":"Ad1NHoqymEvB"},
+  "buyer_approval": "NOT TESTED headlessly — requires interactive PayPal sandbox buyer login + approve. No buyer credentials used or exposed.",
+  "capture": "NOT TESTED — capture follows buyer approval (separate lifecycle stage by design).",
+  "webhook": "verify_webhook uses PayPal /v1/notifications/verify-webhook-signature with the real webhook_id (app/providers/paypal.py:279-302). Receiver rejects invalid signature 401 (payments.py:1748). Full signed capture event not exercised live (needs a real capture).",
+  "note": "Order status=created is NOT a payment. Paari distinguishes CREATED/APPROVED/CAPTURED/PENDING/DENIED; capture only after authoritative evidence + reconciliation."
+}

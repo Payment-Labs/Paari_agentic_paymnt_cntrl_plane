@@ -1,0 +1,26 @@
+{
+  "phase": "G1 PayPal LIVE capture — COMPLETE",
+  "timestamp": "2026-11-27T17:10:23Z",
+  "status": "PAID (live sandbox capture, no real money)",
+  "tenant_org": "paypal-test",
+  "provider": {"name":"paypal","environment":"test","api_base":"https://api-m.sandbox.paypal.com"},
+  "seller_payee": "sb-ycw64750272300@business.example.com (US Business, Verified)",
+  "buyer": "US Personal sandbox buyer (Checking ****1030)",
+  "order_id": "4WR69509D9686981Y",
+  "capture_id": "5JU16726915493421",
+  "capture_status": "COMPLETED",
+  "amount_minor_units": 100,
+  "currency": "USD",
+  "authorization_id": "6d2d298a-69e2-452f-b6ae-8539766b6fe7",
+  "transaction_id": "TXN-PP-bbc525",
+  "paari_state": "PAID",
+  "provider_payment_id": "5JU16726915493421",
+  "reconciled_at": "2026-11-27T17:10:23.827834Z",
+  "audit_chain": ["payment_proposed","intent_decided","authorization_minted","authorization_consumed","order_submitted","paypal_order_approved","paypal_order_approved","paypal_order_approved","paypal_order_approved","paypal_capture_submitted","settlement_confirmed"],
+  "fixes_applied": [
+    "app/providers/paypal.py: create_payment now sets application_context (shipping_preference=NO_SHIPPING, user_action=PAY_NOW) so the digital $1 test has no Ship-To step/loop.",
+    "app/providers/paypal.py: create_payment supports PAYPAL_PAYEE_EMAIL override (email or merchant_id) to route the order to a US sandbox Business seller (IN seller + US buyer + USD was blocked).",
+    "app/providers/paypal.py: _request now always sets Content-Type: application/json on POST, fixing 415 Unsupported Media Type on the bodyless order-capture call."
+  ],
+  "notes": "Real governed flow: parent->agent(paypal-test org)->signed mandate->intent ALLOW->consume created live PayPal order->US buyer approved in sandbox (NO_SHIPPING, no loop)->capture COMPLETED->reconcile->PAID->settlement_confirmed. The 4x paypal_order_approved audit events are repeated webhook deliveries, each deduped without duplicating state (idempotency working). No real money moved."
+}

@@ -1,0 +1,55 @@
+{
+  "phase": "PayPal G1 — FRESH governed capture (order B), 2026-11-30",
+  "timestamp_utc": "2026-11-30T06:42:09Z (reconciled)",
+  "status": "PASS",
+  "governance": {
+    "transaction_id": "TXN-PP-3bfc47",
+    "authorization_id": "da7f1b96-42ae-42d7-ba26-d58f43fc05a3",
+    "org": "paypal-test",
+    "intent_decision": "allow",
+    "intent_reasons": ["all checks passed"],
+    "consume_state": "PROVIDER_SUBMITTED",
+    "provider": "paypal"
+  },
+  "paypal": {
+    "environment": "sandbox",
+    "order_id": "4U844877C3048445G",
+    "order_live_status": "COMPLETED",
+    "intent": "CAPTURE",
+    "payee": "US Business seller (PAYPAL_PAYEE_EMAIL override in effect)",
+    "application_context": {"shipping_preference": "NO_SHIPPING", "user_action": "PAY_NOW"},
+    "capture_id": "0R782703MA4058747",
+    "capture_status": "COMPLETED",
+    "amount": {"currency_code": "USD", "value": "1.00"}
+  },
+  "webhook": {
+    "webhook_id": "3GD13989Y59775903",
+    "url": "https://municipality-eva-titles-partner.trycloudflare.com/v1/payments/webhooks/paypal/paypal-test",
+    "event_id": "WH-0BJ40058YG312415C-9EB69478LR6398839",
+    "events_subscribed_dashboard": ["CHECKOUT.ORDER.APPROVED", "PAYMENT.CAPTURE.COMPLETED", "...+17 more"],
+    "note": "The REST GET on the webhook lagged at 0 subscribed events (sandbox propagation), but the live approval fired a genuine provider-signed CHECKOUT.ORDER.APPROVED event that Paari verified via /v1/notifications/verify-webhook-signature and that triggered the server-side capture. No fabricated event was used."
+  },
+  "paari_state_machine": {
+    "final_state": "PAID",
+    "provider_payment_id": "0R782703MA4058747",
+    "webhook_event_id": "WH-0BJ40058YG312415C-9EB69478LR6398839",
+    "reconciled": true
+  },
+  "audit_chain_orderB": [
+    {"kind": "intent_decided", "decision": "allow"},
+    {"kind": "authorization_minted", "amount_minor_units": 100, "currency": "USD"},
+    {"kind": "authorization_consumed", "from": "AUTHORIZED", "to": "PROVIDER_SUBMITTED"},
+    {"kind": "order_submitted"},
+    {"kind": "reconcile_dead_letter", "at": "06:27:06", "state": "PROVIDER_SUBMITTED", "attempts": 5, "note": "PHASE 3 A1 evidence: pending-buyer order was dead-lettered while the buyer had not yet paid"},
+    {"kind": "paypal_order_approved", "at": "06:42:06", "event_id": "WH-0BJ40058YG312415C-9EB69478LR6398839", "from": "PROVIDER_SUBMITTED", "to": "PROVIDER_AUTHORIZED", "note": "PHASE 3 A2 evidence: the genuine webhook RECOVERED the dead-lettered order"},
+    {"kind": "paypal_capture_submitted", "at": "06:42:09", "payment_id": "0R782703MA4058747", "from": "PROVIDER_AUTHORIZED", "to": "CAPTURED"},
+    {"kind": "settlement_confirmed", "at": "06:42:09", "from": "CAPTURED", "to": "PAID", "amount_minor_units": 100, "currency": "USD"}
+  ],
+  "payment_method": "Checking (US buyer), per buyer approval flow; exact instrument id not captured in the approved event",
+  "buyer_side_note": "The browser showed a transient 'Things don't appear to be working' message on the final step, but the order reached COMPLETED server-side and the capture is authoritative. This is a sandbox buyer-page glitch, not a Paari or capture failure.",
+  "before_after_only_NOT_evidence": [
+    {"order": "39652240R0160484V", "note": "order A: APPROVED in PayPal but its approval event was lost (webhook events were [] at the time) -> dead-lettered; kept as before/after + Phase 3 A1 data"},
+    {"order": "4WR69509D9686981Y", "note": "prior day's PAID capture (5JU16726915493421)"}
+  ],
+  "claim_boundary": "Proof of provider connectivity + a genuine provider-signed capture + Paari governance reconciliation. Not a production-certified or autonomous-settlement claim."
+}

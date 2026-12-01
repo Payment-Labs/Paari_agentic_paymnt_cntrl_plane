@@ -1,0 +1,16 @@
+{
+  "phase": "G1 Razorpay LIVE capture — COMPLETE",
+  "timestamp": "2026-11-27T16:07:34Z",
+  "status": "PAID (live test-mode capture, no real money)",
+  "provider": {"name":"razorpay","environment":"test","api_base":"https://api.razorpay.com/v1"},
+  "payment": {"id":"pay_U5GAfJyDIveEyk","status":"captured","amount_minor_units":100,"currency":"INR","method":"netbanking","captured":true},
+  "order_id": "order_U5G1WxM8OqegC0",
+  "authorization_id": "09716ebd-5da0-46c9-aff0-d0d215a94736",
+  "transaction_id": "TXN-G1-a112e9",
+  "paari_state": "PAID",
+  "webhook_event_id": "1efa50f25eb8369fe4fa31e5630b57e7a10d5cf80041f6dd1fb21993ee21a1a3",
+  "reconciled_at": "2026-11-27T16:07:34.166606Z",
+  "authorization_usage": "1/1",
+  "audit_chain": ["payment_proposed","intent_decided","authorization_minted","authorization_consumed","order_submitted","reconcile_dead_letter","webhook_applied","webhook_applied","settlement_confirmed"],
+  "notes": "Real governed flow: parent->agent->signed mandate->intent ALLOW->consume created live Razorpay order->buyer paid via HTML checkout (test card/netbanking)->signed payment.captured webhook verified->confirm_capture corroborated direct provider read (captured, 100 INR)->PAID. reconcile_dead_letter present because the embedded worker exhausted attempts while the order was unpaid during earlier checkout key-error retries; the webhook path then settled it correctly. Operational signal: reconciler max-attempts gave up on a row that later resolved."
+}

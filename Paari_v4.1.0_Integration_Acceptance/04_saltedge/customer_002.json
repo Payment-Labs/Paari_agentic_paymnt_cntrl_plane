@@ -1,0 +1,7 @@
+{
+  "run": "run-3 fresh-customer (2026-11-30)",
+  "created_via": "POST /integrations/saltedge/customers (Paari route, HTTP 200)",
+  "customer_id": "1950215965501299431",
+  "identifier": "paari_e2e_cust_2e4512_check",
+  "note": "Fresh customer required because the fake bank returned 409 'already used these credentials' on customer 1948210885361146099 (runs 1-2 bound the same pre-seeded fake-bank identity)."
+}

@@ -1,0 +1,370 @@
+{
+  "data": [
+    {
+      "id": "1950216557486126080",
+      "account_id": "1950216557451811579",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-01",
+      "amount": 10000.0,
+      "currency_code": "EUR",
+      "description": "Income for Simple account 1 MasterCard",
+      "extra": {
+        "payee": "DE11100110012612442222",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 1996.11
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557486126081",
+      "account_id": "1950216557451811579",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-30",
+      "amount": 10000.0,
+      "currency_code": "EUR",
+      "description": "Income for Simple account 1 MasterCard",
+      "extra": {
+        "payee": "DE11100110012612442222",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 1996.11
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557486126082",
+      "account_id": "1950216557451811579",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-28",
+      "amount": 8.0,
+      "currency_code": "EUR",
+      "description": "Sample transaction 1 for 2026-11-30",
+      "extra": {
+        "payee": "DE11100110012612442222",
+        "payer": "DE12345678912345678912",
+        "posting_date": "2026-11-30",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 1996.11
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557486126083",
+      "account_id": "1950216557451811579",
+      "duplicated": false,
+      "mode": "fee",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -8.0,
+      "currency_code": "EUR",
+      "description": "Sample transaction 2 for 2026-11-30",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "DE11100110012612442222",
+        "payee_information": "Sample client",
+        "payer_information": "John Smith",
+        "account_balance_snapshot": 1996.11
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557620344832",
+      "account_id": "1950216557594417916",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-01",
+      "amount": 10000.0,
+      "currency_code": "USD",
+      "description": "Income for Simple account 2",
+      "extra": {
+        "payee": "DE84100110012612443333",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557620344833",
+      "account_id": "1950216557594417916",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-30",
+      "amount": 10000.0,
+      "currency_code": "USD",
+      "description": "Income for Simple account 2",
+      "extra": {
+        "payee": "DE84100110012612443333",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557620344834",
+      "account_id": "1950216557594417916",
+      "duplicated": false,
+      "mode": "transfer",
+      "status": "posted",
+      "made_on": "2026-11-28",
+      "amount": -28.0,
+      "currency_code": "USD",
+      "description": "Sample transaction 3 for 2026-11-30",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "DE84100110012612443333",
+        "posting_date": "2026-11-30",
+        "payee_information": "Sample client",
+        "payer_information": "John Smith",
+        "transfer_account_name": "Simple account 1 MasterCard",
+        "account_balance_snapshot": 2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557620344835",
+      "account_id": "1950216557594417916",
+      "duplicated": false,
+      "mode": "fee",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": 28.0,
+      "currency_code": "USD",
+      "description": "Sample transaction 4 for 2026-11-30",
+      "extra": {
+        "payee": "DE84100110012612443333",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": 2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557620344836",
+      "account_id": "1950216557594417916",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": 0.2188596834,
+      "currency_code": "USD",
+      "description": "Sample transaction 5 for 2026-11-30",
+      "extra": {
+        "payee": "DE84100110012612443333",
+        "payer": "DE12345678912345678912",
+        "convert": true,
+        "original_amount": 18.0,
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "original_currency_code": "RUB",
+        "account_balance_snapshot": 2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557788118016",
+      "account_id": "1950216557770578685",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-01",
+      "amount": 10000.0,
+      "currency_code": "USD",
+      "description": "Income for Simple account 3",
+      "extra": {
+        "payee": "DE60100110012612444444",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": -2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557788118017",
+      "account_id": "1950216557770578685",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-10-30",
+      "amount": 10000.0,
+      "currency_code": "USD",
+      "description": "Income for Simple account 3",
+      "extra": {
+        "payee": "DE60100110012612444444",
+        "payer": "DE12345678912345678912",
+        "payee_information": "John Smith",
+        "payer_information": "Sample client",
+        "account_balance_snapshot": -2015.3
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560576",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -0.0908854565,
+      "currency_code": "GBP",
+      "description": "30 NOV 26 BOOTS 773 LONDON GBR GBR",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "convert": true,
+        "original_amount": -2.34,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "MXN",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560577",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -14.74,
+      "currency_code": "GBP",
+      "description": "30 NOV 26 SAINSBURYS NEWPORT NP10 GBR GBR",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "original_amount": -10.97,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "RUB",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560578",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -1.0093169052,
+      "currency_code": "GBP",
+      "description": "Starbucks coffee 7121 Preston 1.1 pound sterling great britain",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "convert": true,
+        "original_amount": -7.35,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "BRL",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560579",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -11.2,
+      "currency_code": "GBP",
+      "description": "AMAZON WEB SERVICES AWS.AMAZON.COM",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "original_amount": -4.12,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "BRL",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560580",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -6.68,
+      "currency_code": "GBP",
+      "description": "CO-OP OLD STREET LONDON",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "original_amount": -4.89,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "MXN",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    },
+    {
+      "id": "1950216557905560581",
+      "account_id": "1950216557879630590",
+      "duplicated": false,
+      "mode": "normal",
+      "status": "posted",
+      "made_on": "2026-11-30",
+      "amount": -2.6201042927,
+      "currency_code": "GBP",
+      "description": "CARD PAYMENT TO JOHN LEWIS 0.0 GBP, RATE 1.00/GBP ON 30-11-2026",
+      "extra": {
+        "payee": "DE12345678912345678912",
+        "payer": "GB33BUKB20201555555555",
+        "convert": true,
+        "original_amount": -19.08,
+        "payee_information": "Sample merchant",
+        "payer_information": "John Smith",
+        "original_currency_code": "BRL",
+        "account_balance_snapshot": 2019.18
+      },
+      "created_at": "2026-11-30T07:18:26Z",
+      "updated_at": "2026-11-30T07:18:26Z"
+    }
+  ],
+  "meta": {
+    "next_id": null,
+    "next_page": null
+  },
+  "run": "run-3"
+}

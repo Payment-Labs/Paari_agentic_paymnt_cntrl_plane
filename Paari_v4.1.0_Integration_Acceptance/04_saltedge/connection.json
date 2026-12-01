@@ -1,0 +1,16 @@
+{
+  "phase": "Salt Edge fake-bank (live sandbox, v6) — AFTER FIX",
+  "timestamp": "2026-11-27T15:53Z",
+  "status": "PARTIAL → consent initiation FIXED",
+  "root_cause": "Connector called POST /consents which does not exist in Salt Edge v6 (404). v5 /connect_sessions/create and Partners v1 /lead_sessions/create both return 410 UnsupportedApiVersion.",
+  "fix": "app/integrations/saltedge/client.py: added create_connect_session() using POST /api/v6/connections/connect with v6 scopes (accounts/transactions) and from_date>=2024-11-07. Router: POST /integrations/saltedge/connect-sessions. initiate_consents kept for back-compat, deprecated.",
+  "verified_live": {
+    "endpoint": "POST https://www.saltedge.com/api/v6/connections/connect",
+    "http": 200,
+    "connect_url_present": true,
+    "expires_at": "2026-11-27T15:53:23Z",
+    "customer_id": "1948210885361146099"
+  },
+  "remaining": "Interactive fake-bank auth (open connect_url, choose fakebank_simple_xf, approve) + accounts/transactions retrieval still require the browser step; connect_url is now correctly produced.",
+  "note": "Open Finance data connector only; not a payment-initiation seam."
+}

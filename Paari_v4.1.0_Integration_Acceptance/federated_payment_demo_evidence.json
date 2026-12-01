@@ -1,0 +1,72 @@
+{
+  "run": "09872092",
+  "started_at": "2026-12-01T12:15:29+0530",
+  "scenario": "ABC Manufacturing -> Global Supplier 185000 INR",
+  "provider": "reference-autonomous (in-memory, no real money)",
+  "deployments": {
+    "A": {
+      "org": "org-abc-001",
+      "base_url": "http://127.0.0.1:55449",
+      "db_file": "paari_a.db",
+      "primary_agent_id": "73b6f23a-8ec0-4bf7-8f65-e9b69dfc2735",
+      "mandate_id": "UM-FED-a-e23bbc15"
+    },
+    "B": {
+      "org": "org-glb-002",
+      "base_url": "http://127.0.0.1:55450",
+      "db_file": "paari_b.db",
+      "beneficiary_id": "48f95ff7-25b5-4b1d-ba6b-5593b6c38520"
+    }
+  },
+  "receipt_sequence": [
+    "AUTHORITY_VERIFIED",
+    "RECEIVER_ACCEPTED",
+    "PROVIDER_SUBMITTED",
+    "PAID"
+  ],
+  "trust": {
+    "a_key_fingerprint_on_b": "66d3b77942aef4d642113aae8447fe9432f5049ae41dfa7cda2dd25faa2df3a3",
+    "b_key_fingerprint_on_a": "4df88dcf2a9c4f613ea0da7c60f9cfa30281d57c62ff3890b75a3cf6133debaf"
+  },
+  "authority": {
+    "jti": "7640bcf6807f4804a0750b4d75c3776d",
+    "token_id": "0e6a39a2-f32d-42b3-bd0b-5b9c602740e3",
+    "ref": "INV-208-098720",
+    "amount_minor_units": 185000,
+    "currency": "INR",
+    "agent_id": "a8366950-4796-4d7c-9e50-cd6ade602fb0",
+    "verify_reason": "AUTHORITY_VERIFIED"
+  },
+  "agents": {
+    "primary_onboarded": "73b6f23a-8ec0-4bf7-8f65-e9b69dfc2735",
+    "issued_and_executed": "a8366950-4796-4d7c-9e50-cd6ade602fb0",
+    "explanation": "The onboarding primary agent (deployments.A.primary_agent_id) is a distinct record. This demo deliberately issues the authority under a freshly spawned, velocity-isolated agent (a8366950-4796-4d7c-9e50-cd6ade602fb0) so the governed decision stays a clean ALLOW rather than a 5-intents/minute velocity-REVIEW. The signed token's 'sub' claim and the in-process execution both resolve to a8366950-4796-4d7c-9e50-cd6ade602fb0 - that agent initiated and executed the transaction."
+  },
+  "amount_note": "amount_minor_units=185000 is the exact INR minor amount under the standard two-decimal convention, i.e. 1,850.00 INR. The reference-autonomous provider settled at exactly this amount.",
+  "acknowledgement": {
+    "result": "ACCEPT",
+    "verify_reason": "ACKNOWLEDGEMENT_VERIFIED",
+    "b_key_fingerprint": "4df88dcf2a9c4f613ea0da7c60f9cfa30281d57c62ff3890b75a3cf6133debaf"
+  },
+  "execution": {
+    "http_status": 201,
+    "final_state": "PAID",
+    "provider_payment_id": "pay_ref_e5135135-b9e0-4c06",
+    "authorization_id": "e5135135-b9e0-4c06-9cf0-fe209c2f6146",
+    "settlement_source": "simulated",
+    "receipt_sequence": [
+      "AUTHORITY_VERIFIED",
+      "RECEIVER_ACCEPTED",
+      "PROVIDER_SUBMITTED",
+      "PAID"
+    ],
+    "claim_boundary": "issuer-side governed execution; the receiver's acceptance never moved money - correlation only"
+  },
+  "outcome": {
+    "verify_reason": "OUTCOME_VERIFIED",
+    "final_state": "PAID",
+    "notification_id": "c759dc27-7d5e-414d-81f4-09579215a901"
+  },
+  "verdict": "FEDERATION DEMO GREEN",
+  "elapsed_seconds": 17.7
+}

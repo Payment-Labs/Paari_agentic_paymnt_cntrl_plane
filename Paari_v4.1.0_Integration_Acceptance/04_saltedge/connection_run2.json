@@ -1,0 +1,32 @@
+{
+  "phase": "Salt Edge fake-bank (live sandbox, v6) - run 2, ACTIVE -> data -> PAARI REVOKE",
+  "timestamp": "2026-11-28T15:04:15+00:00",
+  "status": "COMPLETE",
+  "connection": {
+    "id": "1948999498038516040",
+    "customer_id": "1948210885361146099",
+    "customer_identifier": "paari_e2e_cust_001",
+    "provider_code": "fakebank_simple_xf",
+    "provider_name": "Fake Bank Simple",
+    "country_code": "XF",
+    "status": "inactive",
+    "last_consent_id": "1948999498441169229",
+    "store_credentials": true,
+    "created_at": "2026-11-28T15:00:21Z",
+    "updated_at": "2026-11-28T15:00:44Z"
+  },
+  "last_attempt_summary": {
+    "id": "1948999498357283148",
+    "finished": true,
+    "fetch_scopes": [
+      "accounts",
+      "balance",
+      "transactions"
+    ],
+    "fetch_from_date": "2026-09-29",
+    "fetch_to_date": "2026-11-28",
+    "created_at": "2026-11-28T15:00:21Z",
+    "completed_at": null
+  },
+  "note": "Historical files customer.json / connection.json (2026-11-27, pre-fix 404/415-era connect-session work) are preserved untouched. This file records the run-2 completed connection."
+}

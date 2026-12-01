@@ -1,0 +1,86 @@
+{
+  "phase": "Salt Edge fake-bank (live sandbox, v6) - accounts via Paari route",
+  "timestamp": "2026-11-28T15:04:15+00:00",
+  "http": 200,
+  "route": "POST /integrations/saltedge/accounts (admin-gated, normalized output)",
+  "customer_id": "1948210885361146099",
+  "connection_id": "1948999498038516040",
+  "consent_state_at_fetch": "active (1948999498441169229) for the live pull at 15:00Z; this re-pull is the post-revoke cached snapshot",
+  "note": "Provider keeps the last fetched snapshot readable after revocation (revocation stops updates, not cached reads).",
+  "response": {
+    "source": "salt_edge",
+    "retrieved_at": "2026-11-28T15:04:17.417784+00:00",
+    "accounts": [
+      {
+        "provider_account_id": "1948999599104465435",
+        "connection_id": "1948999498038516040",
+        "name": "Simple account 1 MasterCard",
+        "account_type": "card",
+        "currency": "EUR",
+        "balance": 1998.11,
+        "available_balance": null,
+        "status": "active",
+        "holder_name": "John Smith",
+        "masked_account_number": "3456",
+        "balance_updated_at": "2026-11-28T15:00:33Z",
+        "created_at": "2026-11-28T15:00:33Z"
+      },
+      {
+        "provider_account_id": "1948999599280626204",
+        "connection_id": "1948999498038516040",
+        "name": "Simple account 2",
+        "account_type": "account",
+        "currency": "USD",
+        "balance": 2015.28,
+        "available_balance": null,
+        "status": "active",
+        "holder_name": "John Smith",
+        "masked_account_number": "3457",
+        "balance_updated_at": "2026-11-28T15:00:33Z",
+        "created_at": "2026-11-28T15:00:33Z"
+      },
+      {
+        "provider_account_id": "1948999599481952800",
+        "connection_id": "1948999498038516040",
+        "name": "Simple account 3",
+        "account_type": "credit",
+        "currency": "USD",
+        "balance": -2015.28,
+        "available_balance": null,
+        "status": "active",
+        "holder_name": "John Smith",
+        "masked_account_number": "3458",
+        "balance_updated_at": "2026-11-28T15:00:33Z",
+        "created_at": "2026-11-28T15:00:33Z"
+      },
+      {
+        "provider_account_id": "1948999599649724961",
+        "connection_id": "1948999498038516040",
+        "name": "Account 4 merchant testing",
+        "account_type": "account",
+        "currency": "GBP",
+        "balance": 2011.0,
+        "available_balance": null,
+        "status": "active",
+        "holder_name": "John Smith",
+        "masked_account_number": "-100",
+        "balance_updated_at": "2026-11-28T15:00:33Z",
+        "created_at": "2026-11-28T15:00:33Z"
+      },
+      {
+        "provider_account_id": "1948999599892994595",
+        "connection_id": "1948999498038516040",
+        "name": "5325 **** **** 1285",
+        "account_type": "credit_card",
+        "currency": "USD",
+        "balance": -2015.28,
+        "available_balance": null,
+        "status": "active",
+        "holder_name": "John Smith",
+        "masked_account_number": null,
+        "balance_updated_at": "2026-11-28T15:00:33Z",
+        "created_at": "2026-11-28T15:00:33Z"
+      }
+    ]
+  }
+}

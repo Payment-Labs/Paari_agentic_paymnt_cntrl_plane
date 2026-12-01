@@ -1,0 +1,52 @@
+{
+  "phase": "PayPal G1 — order D (recovered_by_webhook by-design proof), 2026-11-30",
+  "timestamp_utc": "2026-11-30T07:03:59Z (reconciled)",
+  "status": "PASS",
+  "significance": "First capture driven through the NEW Phase-3 recovery path: the row was parked dead-lettered (pending-buyer ladder active, A1 test), then a genuine approval webhook fired the _note_webhook_recovery hook -> audit 'recovered_by_webhook' -> server-side capture -> PAID. Recovery by design, not luck.",
+  "governance": {
+    "transaction_id": "TXN-PP-ede7ed",
+    "authorization_id": "650a8440-f909-4727-b3d1-b6c8a41a0a0b",
+    "intent_id": "650a8440-f909-4727-b3d1-b6c8a41a0a0b",
+    "mandate_id": "UM-PP-ede7ed",
+    "mandate_status": "ACTIVE (valid 2026-11-30 -> 2026-12-30)",
+    "agent": "65089840-6335-42b5-8f05-e8101945055f (PP G1 Agent ede7ed, ACTIVE)",
+    "parent": "02b5f078-6580-4e38-9bd2-d647f5ea2dac (PP G1 Parent ede7ed, ACTIVE)",
+    "org": "paypal-test",
+    "intent_decision": "allow",
+    "reason_codes": ["ALL_MANDATORY_CONTROLS_PASSED"],
+    "treasury": "NOT EXERCISED for this tenant (no seeded treasury bucket/policy in paypal-test; recorded honestly)"
+  },
+  "paypal": {
+    "order_id": "8XG71283EW3253305",
+    "order_live_status": "COMPLETED",
+    "payee": "US Business seller (sb-ycw...4750272300, PAYPAL_PAYEE_EMAIL override)",
+    "capture_id": "868149997X086844N",
+    "capture_status": "COMPLETED",
+    "amount": {"currency_code": "USD", "value": "1.00"}
+  },
+  "webhook": {
+    "webhook_id": "3GD13989Y59775903",
+    "event_id": "WH-6EG62541CW922923K-5N366521BR8667029",
+    "events": "CHECKOUT.ORDER.APPROVED (subscribed, drove the capture) + PAYMENT.CAPTURE.COMPLETED"
+  },
+  "paari_state_machine": {
+    "final_state": "PAID",
+    "provider_payment_id": "868149997X086844N",
+    "webhook_event_id": "WH-6EG62541CW922923K-5N366521BR8667029"
+  },
+  "audit_chain": [
+    "payment_proposed (07:01:40)",
+    "intent_decided allow (07:01:40)",
+    "authorization_minted (07:01:40)",
+    "authorization_consumed -> PROVIDER_SUBMITTED (07:01:43)",
+    "order_submitted 8XG71283EW3253305 (07:01:43)",
+    "[A1 test: pending ladder 30s->2min->10min active; row parked dead-lettered to stop worker churning]",
+    "recovered_by_webhook (07:03:55) — NEW Phase-3 hook, fired live",
+    "paypal_order_approved PROVIDER_SUBMITTED -> PROVIDER_AUTHORIZED (07:03:55)",
+    "paypal_capture_submitted -> CAPTURED, capture 868149997X086844N (07:03:58)",
+    "reconciled PROVIDER_AUTHORIZED -> PAID (07:03:59)",
+    "settlement_confirmed CAPTURED -> PAID (07:03:59)"
+  ],
+  "buyer_side_note": "PayPal buyer page showed a generic-error URL after the pay click (sandbox UI glitch, same class as order B's 'Things don't appear to be working'); the order COMPLETED server-side and the capture is authoritative.",
+  "primary_phase1_evidence": "capture_result_fresh.json (order B 4U844877C3048445G) + this file (order D, adds the by-design recovery proof)"
+}

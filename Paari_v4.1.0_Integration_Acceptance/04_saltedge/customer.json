@@ -1,0 +1,26 @@
+{
+  "phase": "Salt Edge fake-bank (live sandbox, v6)",
+  "timestamp": "2026-11-27T12:53Z",
+  "status": "PARTIAL",
+  "api_base": "https://www.saltedge.com/api/v6",
+  "customer": {
+    "ok": true,
+    "customer_id": "1948210885361146099",
+    "identifier": "paari_e2e_cust_001",
+    "created_at": "2026-11-27T12:53:31Z"
+  },
+  "provider_discovery": {
+    "ok": true,
+    "fakebank_simple_xf": "active (mode=web)",
+    "other_fake_providers_visible": ["fakebank_image_xf","fakebank_interactive_xf","fakebank_oauth_xf","fakebank_semi_interactive_xf"]
+  },
+  "consent": {
+    "ok": false,
+    "endpoint": "POST /consents",
+    "upstream_status": 404,
+    "upstream_message": "Not Found",
+    "classification": "PROVIDER-SIDE BLOCKER: fakebank_simple_xf is active and discoverable, but POST /consents returns 404 for this app. The enabled Salt Edge product/consent endpoint shape does not match the connector's v6 /consents path. Not a Paari code defect; requires the correct AI consent product/endpoint enabled in the Salt Edge dashboard."
+  },
+  "accounts_balances_transactions": "NOT TESTED — blocked upstream by consent 404.",
+  "note": "Open Finance data connector only; not a payment-initiation seam."
+}

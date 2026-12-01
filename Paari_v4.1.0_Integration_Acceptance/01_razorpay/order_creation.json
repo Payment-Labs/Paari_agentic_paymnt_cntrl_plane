@@ -1,0 +1,16 @@
+{
+  "phase": "Razorpay order creation (live test mode)",
+  "timestamp": "2026-11-27T12:54:26Z",
+  "provider_environment": "test",
+  "api_base": "https://api.razorpay.com/v1",
+  "key_id_prefix": "rzp_test_TpN",
+  "order": {
+    "id": "order_U5CslKC41fmtOk",
+    "amount_minor_units": 100,
+    "currency": "INR",
+    "status": "created",
+    "receipt": "paari-e2e-rzp-1795784067"
+  },
+  "notes": "Order created through app.providers.razorpay against live Razorpay test API. status=created is NOT a payment; capture/webhook/reconcile still required. A prior attempt with a reused receipt returned HTTP 400 (idempotency/receipt uniqueness enforced by provider).",
+  "classification_source": "app/providers/razorpay.py:classify_environment -> 'test' for rzp_test_ key against production api base"
+}
